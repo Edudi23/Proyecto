@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#12383b" />
+    <title>Crear cuenta | Conciliador Web</title>
+    <link rel="stylesheet" href="./src/styles.css" />
+  </head>
+  <body>
+    <main class="page-shell">
+      <section class="signup-card" aria-labelledby="signup-title">
+        <header class="brand" aria-label="Conciliador Web">
+          <span class="brand-mark" aria-hidden="true">C</span>
+          <span>CONCILIADOR <strong>WEB</strong></span>
+        </header>
+
+        <h1 id="signup-title">Crear cuenta o iniciar sesión</h1>
+
+        <div class="social-actions" aria-label="Registro con proveedores">
+          <button type="button" class="social-button">
+            <span class="google-mark" aria-hidden="true">G</span>
+            Registrarse con Google
+          </button>
+          <button type="button" class="social-button">
+            <span class="microsoft-mark" aria-hidden="true"></span>
+            Registrarse con Microsoft
+          </button>
+        </div>
+
+        <div class="divider"><span>o regístrate con tu correo</span></div>
+
+        <form id="registration-form" novalidate>
+          <div class="field">
+            <label for="email">Correo electrónico <span aria-hidden="true">*</span></label>
+            <div class="input-wrap">
+              <span class="field-icon" aria-hidden="true">✉</span>
+              <input id="email" name="email" type="email" autocomplete="email" required
+                placeholder="juan.perez@empresa.com" aria-describedby="email-error" />
+            </div>
+            <small id="email-error" class="error" hidden>Ingresa un correo electrónico válido.</small>
+          </div>
+
+          <div class="field">
+            <label for="password">Contraseña <span aria-hidden="true">*</span></label>
+            <div class="input-wrap password-wrap">
+              <span class="field-icon" aria-hidden="true">▣</span>
+              <input id="password" name="password" type="password" autocomplete="new-password"
+                required minlength="12" placeholder="Crea una contraseña segura" aria-describedby="password-help" />
+              <button id="toggle-password" class="visibility" type="button" aria-label="Mostrar contraseña">Mostrar</button>
+            </div>
+            <div id="password-help" class="password-help">
+              <span>Tu contraseña debe incluir:</span>
+              <ul>
+                <li data-rule="length"><span aria-hidden="true">○</span>Mínimo 12 caracteres</li>
+                <li data-rule="case"><span aria-hidden="true">○</span>Mayúscula y minúscula</li>
+                <li data-rule="number"><span aria-hidden="true">○</span>Al menos un número</li>
+                <li data-rule="symbol"><span aria-hidden="true">○</span>Al menos un símbolo</li>
+              </ul>
+            </div>
+            <small id="password-error" class="error" hidden>La contraseña no cumple todos los requisitos.</small>
+          </div>
+
+          <div class="field">
+            <label for="company">Nombre de la empresa <span>(opcional)</span></label>
+            <div class="input-wrap">
+              <span class="field-icon" aria-hidden="true">▥</span>
+              <input id="company" name="company" autocomplete="organization" placeholder="Nombre de la empresa" />
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="tax-id">NIT / RUC <span>(opcional)</span></label>
+            <div class="input-wrap">
+              <span class="field-icon" aria-hidden="true">▤</span>
+              <input id="tax-id" name="taxId" inputmode="numeric" placeholder="Número de identificación tributaria" />
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="currency">Moneda principal</label>
+            <div class="input-wrap select-wrap">
+              <span class="field-icon" aria-hidden="true">$</span>
+              <select id="currency" name="currency">
+                <option value="COP">COP</option>
+                <option value="USD">USD</option>
+                <option value="EUR">EUR</option>
+                <option value="MXN">MXN</option>
+              </select>
+            </div>
+          </div>
+
+          <label class="consent">
+            <input id="consent" name="consent" type="checkbox" required />
+            <span>
+              He leído y acepto los
+              <a href="./terminos-y-condiciones.html">Términos y condiciones</a>
+              y la
+              <a href="./politica-de-privacidad.html">Política de privacidad</a>.
+            </span>
+          </label>
+          <small id="consent-error" class="error" hidden>Debes aceptar los términos y la política para continuar.</small>
+
+          <p id="submit-error" class="submit-error" role="alert" hidden>Completa los campos obligatorios.</p>
+          <button class="submit-button" type="submit">Crear mi cuenta gratis</button>
+        </form>
+
+        <p class="login-link">¿Ya tienes una cuenta? <a href="./iniciar-sesion.html">Iniciar sesión</a></p>
+      </section>
+    </main>
+    <script src="./js/app.js"></script>
+  </body>
+</html>
