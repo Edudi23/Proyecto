@@ -72,16 +72,21 @@
             <label for="company">Nombre de la empresa <span>(opcional)</span></label>
             <div class="input-wrap">
               <span class="field-icon" aria-hidden="true">▥</span>
-              <input id="company" name="company" autocomplete="organization" placeholder="Nombre de la empresa" />
+              <input id="company" name="company" autocomplete="organization" maxlength="150"
+                placeholder="Nombre de la empresa" aria-describedby="company-error" />
             </div>
+            <small id="company-error" class="error" role="alert" hidden>El nombre de la empresa puede tener máximo 150 caracteres.</small>
           </div>
 
           <div class="field">
             <label for="tax-id">NIT / RUC <span>(opcional)</span></label>
             <div class="input-wrap">
               <span class="field-icon" aria-hidden="true">▤</span>
-              <input id="tax-id" name="taxId" inputmode="numeric" placeholder="Número de identificación tributaria" />
+              <input id="tax-id" name="taxId" inputmode="numeric" maxlength="20"
+                pattern="[0-9]+(-[0-9])?" placeholder="Ejemplo: 900123456-7"
+                aria-describedby="tax-id-error" />
             </div>
+            <small id="tax-id-error" class="error" role="alert" hidden>El NIT/RUC solo puede contener números y un guion antes del último dígito.</small>
           </div>
 
           <div class="field">

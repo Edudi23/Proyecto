@@ -3,16 +3,22 @@
 const form = document.querySelector("#registration-form");
 const email = document.querySelector("#email");
 const password = document.querySelector("#password");
+const company = document.querySelector("#company");
+const taxId = document.querySelector("#tax-id");
 const consent = document.querySelector("#consent");
 const togglePassword = document.querySelector("#toggle-password");
 const emailError = document.querySelector("#email-error");
 const passwordError = document.querySelector("#password-error");
+const companyError = document.querySelector("#company-error");
+const taxIdError = document.querySelector("#tax-id-error");
 const consentError = document.querySelector("#consent-error");
 const submitError = document.querySelector("#submit-error");
 
 const touched = {
   email: false,
   password: false,
+  company: false,
+  taxId: false,
   consent: false,
   submitted: false,
 };
@@ -110,6 +116,38 @@ function validatePassword() {
   return valid;
 }
 
+function validateCompany() {
+  const valid = company.value.length <= 150;
+  const showError = (touched.company || touched.submitted) && !valid;
+  setFieldError(company, companyError, showError);
+  return valid;
+}
+
+function sanitizeTaxId() {
+  const normalized = taxId.value.replace(/[^0-9-]/g, "").replace(/^-+/, "");
+  const firstHyphen = normalized.indexOf("-");
+
+  if (firstHyphen === -1) {
+    taxId.value = normalized;
+    return;
+  }
+
+  const digitsBeforeHyphen = normalized.slice(0, firstHyphen).replace(/-/g, "");
+  const verificationDigit = normalized.slice(firstHyphen + 1).replace(/[^0-9]/g, "");
+  taxId.value = digitsBeforeHyphen ? `${digitsBeforeHyphen}-${verificationDigit}` : "";
+}
+
+function taxIdIsValid() {
+  return taxId.value === "" || /^[0-9]+(?:-[0-9])?$/.test(taxId.value);
+}
+
+function validateTaxId() {
+  const valid = taxIdIsValid();
+  const showError = (touched.taxId || touched.submitted) && !valid;
+  setFieldError(taxId, taxIdError, showError);
+  return valid;
+}
+
 function validateConsent() {
   const showError = (touched.consent || touched.submitted) && !consent.checked;
   consentError.hidden = !showError;
@@ -119,7 +157,7 @@ function validateConsent() {
 }
 
 function formIsValid() {
-  return emailIsValid() && updatePasswordRules() && consent.checked;
+  return emailIsValid() && updatePasswordRules() && validateCompany() && taxIdIsValid() && consent.checked;
 }
 
 function refreshSubmitError() {
@@ -147,6 +185,30 @@ password.addEventListener("blur", () => {
   validatePassword();
 });
 
+company.addEventListener("input", () => {
+  touched.company = true;
+  validateCompany();
+  refreshSubmitError();
+});
+
+company.addEventListener("blur", () => {
+  touched.company = true;
+  validateCompany();
+});
+
+taxId.addEventListener("input", () => {
+  sanitizeTaxId();
+  touched.taxId = true;
+  validateTaxId();
+  refreshSubmitError();
+});
+
+taxId.addEventListener("blur", () => {
+  sanitizeTaxId();
+  touched.taxId = true;
+  validateTaxId();
+});
+
 consent.addEventListener("change", () => {
   touched.consent = true;
   validateConsent();
@@ -167,13 +229,17 @@ form.addEventListener("submit", event => {
 
   const emailValid = validateEmail();
   const passwordValid = validatePassword();
+  const companyValid = validateCompany();
+  const taxIdValid = validateTaxId();
   const consentValid = validateConsent();
 
   refreshSubmitError();
 
-  if (!emailValid || !passwordValid || !consentValid) {
+  if (!emailValid || !passwordValid || !companyValid || !taxIdValid || !consentValid) {
     if (!emailValid) email.focus();
     else if (!passwordValid) password.focus();
+    else if (!companyValid) company.focus();
+    else if (!taxIdValid) taxId.focus();
     else consent.focus();
     return;
   }
