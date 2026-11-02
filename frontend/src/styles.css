@@ -67,13 +67,6 @@ h1 {
   letter-spacing: -0.03em;
 }
 
-.subtitle {
-  margin: 0 0 20px;
-  text-align: center;
-  color: #68797a;
-  font-size: 14px;
-}
-
 .social-actions { display: grid; gap: 9px; }
 
 .social-button {
@@ -90,9 +83,17 @@ h1 {
 }
 
 .social-button:hover { background: #f6f8f8; }
-.social-button svg { width: 19px; height: 19px; }
+.provider-icon { width: 20px; height: 20px; flex: 0 0 20px; }
 
-.microsoft-mark { width: 18px; height: 18px; display: grid; grid-template-columns: repeat(2, 1fr); gap: 2px; }
+.microsoft-mark {
+  width: 20px;
+  height: 20px;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 2px;
+  flex: 0 0 20px;
+}
+.microsoft-mark i { display: block; }
 .microsoft-mark i:nth-child(1) { background: #f35325; }
 .microsoft-mark i:nth-child(2) { background: #81bc06; }
 .microsoft-mark i:nth-child(3) { background: #05a6f0; }
@@ -156,8 +157,6 @@ h1 {
 .input-wrap input::placeholder { color: #9aa5a6; }
 .input-wrap select { appearance: none; padding-right: 34px; cursor: pointer; }
 .select-wrap::after { content: "⌄"; position: absolute; right: 16px; pointer-events: none; }
-.currency-icon { font-weight: 800; }
-
 .password-wrap input { padding-right: 72px; }
 .visibility {
   position: absolute;
@@ -189,9 +188,7 @@ h1 {
   line-height: 1.55;
 }
 .consent input { width: 18px; height: 18px; accent-color: #16ac55; }
-.consent a, .login-link a { color: #2670ca; font-weight: 700; }
-.consent-error { margin-left: 28px; }
-
+.consent a { color: #2670ca; font-weight: 700; }
 .submit-button {
   width: 100%;
   height: 50px;
@@ -214,7 +211,6 @@ h1 {
 }
 .submit-error { margin-bottom: -6px; text-align: center; }
 
-.login-link { margin: 19px 0 0; text-align: center; color: #68797a; font-size: 13px; }
 
 @media (max-width: 560px) {
   .page-shell { align-items: start; padding: 0; }

@@ -15,15 +15,22 @@
           <span>CONCILIADOR <strong>WEB</strong></span>
         </header>
 
-        <h1 id="signup-title">Crear cuenta o iniciar sesión</h1>
+        <h1 id="signup-title">Crear cuenta</h1>
 
         <div class="social-actions" aria-label="Registro con proveedores">
           <button type="button" class="social-button">
-            <span class="google-mark" aria-hidden="true">G</span>
+            <svg class="provider-icon" viewBox="0 0 18 18" aria-hidden="true">
+              <path fill="#4285F4" d="M17.64 9.2c0-.64-.06-1.26-.16-1.84H9v3.48h4.84a4.14 4.14 0 0 1-1.8 2.72v2.26h2.91c1.7-1.57 2.69-3.88 2.69-6.62Z"/>
+              <path fill="#34A853" d="M9 18c2.43 0 4.47-.8 5.96-2.18l-2.91-2.26c-.8.54-1.84.86-3.05.86a5.4 5.4 0 0 1-5.09-3.72H.88v2.33A9 9 0 0 0 9 18Z"/>
+              <path fill="#FBBC05" d="M3.91 6.62 0.88 4.29A9 9 0 0 0 0 9c0 1.45.35 2.82.88 4.03l3.03-2.35A5.4 5.4 0 0 1 3.91 6.62Z"/>
+              <path fill="#EA4335" d="M9 3.58c1.32 0 2.5.45 3.44 1.35l2.58-2.58A8.65 8.65 0 0 0 9 0 9 9 0 0 0 .88 4.29L3.91 6.62A5.4 5.4 0 0 1 9 3.58Z"/>
+            </svg>
             Registrarse con Google
           </button>
           <button type="button" class="social-button">
-            <span class="microsoft-mark" aria-hidden="true"></span>
+            <span class="microsoft-mark" aria-hidden="true">
+              <i></i><i></i><i></i><i></i>
+            </span>
             Registrarse con Microsoft
           </button>
         </div>
@@ -35,10 +42,10 @@
             <label for="email">Correo electrónico <span aria-hidden="true">*</span></label>
             <div class="input-wrap">
               <span class="field-icon" aria-hidden="true">✉</span>
-              <input id="email" name="email" type="email" autocomplete="email" required
-                placeholder="juan.perez@empresa.com" aria-describedby="email-error" />
+              <input id="email" name="email" type="text" inputmode="email" autocomplete="email" required
+                maxlength="254" spellcheck="false" placeholder="juan.perez@empresa.com" aria-describedby="email-error" />
             </div>
-            <small id="email-error" class="error" hidden>Ingresa un correo electrónico válido.</small>
+            <small id="email-error" class="error" role="alert" aria-live="polite" hidden></small>
           </div>
 
           <div class="field">
@@ -46,7 +53,7 @@
             <div class="input-wrap password-wrap">
               <span class="field-icon" aria-hidden="true">▣</span>
               <input id="password" name="password" type="password" autocomplete="new-password"
-                required minlength="12" placeholder="Crea una contraseña segura" aria-describedby="password-help" />
+                required minlength="12" placeholder="Crea una contraseña segura" aria-describedby="password-help password-error" />
               <button id="toggle-password" class="visibility" type="button" aria-label="Mostrar contraseña">Mostrar</button>
             </div>
             <div id="password-help" class="password-help">
@@ -104,8 +111,6 @@
           <p id="submit-error" class="submit-error" role="alert" hidden>Completa los campos obligatorios.</p>
           <button class="submit-button" type="submit">Crear mi cuenta gratis</button>
         </form>
-
-        <p class="login-link">¿Ya tienes una cuenta? <a href="./iniciar-sesion.html">Iniciar sesión</a></p>
       </section>
     </main>
     <script src="./js/app.js"></script>
