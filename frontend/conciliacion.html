@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#12383b" />
+    <title>Conciliación bancaria | Conciliador Web</title>
+    <link rel="stylesheet" href="./src/reconciliation.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar" aria-label="Navegación principal">
+        <a class="brand" href="./conciliacion.html" aria-label="Conciliador Web">
+          <span class="brand-mark">C</span>
+          <span>CONCILIADOR <strong>WEB</strong></span>
+        </a>
+
+        <nav class="main-nav">
+          <a href="./conciliacion.html" class="active">
+            <span aria-hidden="true">▦</span>
+            Conciliación
+          </a>
+        </nav>
+      </aside>
+
+      <main class="main-content">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">Operaciones</p>
+            <h1>Conciliación bancaria</h1>
+          </div>
+          <button
+            class="secondary-button"
+            id="clear-data"
+            type="button"
+            title="Elimina los movimientos cargados y los resultados de la conciliación"
+          >
+            Limpiar datos
+          </button>
+        </header>
+
+        <section class="toolbar" aria-label="Configuración de conciliación">
+          <label>
+            Cuenta bancaria
+            <div class="account-combobox">
+              <input
+                id="account-select"
+                type="text"
+                autocomplete="off"
+                placeholder="Banco y tipo de cuenta"
+                aria-autocomplete="list"
+                aria-controls="account-options"
+              />
+              <div class="account-options" id="account-options" role="listbox" hidden></div>
+              <small class="field-help">Puede escribir cuentas o productos bancarios que no estén en el catálogo.</small>
+            </div>
+          </label>
+          <label>
+            Periodo
+            <div class="period-control" id="period-control">
+              <div class="period-fields" aria-label="Seleccionar fecha del periodo">
+                <select id="period-day" aria-label="Día"></select>
+                <select id="period-month" aria-label="Mes">
+                  <option value="" selected disabled>Mes</option>
+                  <option value="01">Enero</option>
+                  <option value="02">Febrero</option>
+                  <option value="03">Marzo</option>
+                  <option value="04">Abril</option>
+                  <option value="05">Mayo</option>
+                  <option value="06">Junio</option>
+                  <option value="07">Julio</option>
+                  <option value="08">Agosto</option>
+                  <option value="09">Septiembre</option>
+                  <option value="10">Octubre</option>
+                  <option value="11">Noviembre</option>
+                  <option value="12">Diciembre</option>
+                </select>
+                <input id="period-year" type="number" inputmode="numeric" min="2000" max="2100" placeholder="Año" aria-label="Año" />
+              </div>
+              <button class="period-calendar-button" id="period-calendar-button" type="button" aria-label="Abrir calendario">▦</button>
+              <input class="native-date-picker" id="period-date-picker" type="date" tabindex="-1" aria-hidden="true" />
+            </div>
+          </label>
+          <button class="primary-button" id="open-import" type="button">Importar movimientos</button>
+        </section>
+
+        <section class="import-panel" id="import-panel" hidden aria-labelledby="import-title">
+          <div class="panel-heading">
+            <div>
+              <p class="eyebrow">Archivos locales</p>
+              <h2 id="import-title">Importar fuentes de conciliación</h2>
+            </div>
+            <button class="icon-button" id="close-import" type="button" aria-label="Cerrar importaciones">×</button>
+          </div>
+          <div class="upload-grid">
+            <label class="upload-card">
+              <span class="upload-icon" aria-hidden="true">↧</span>
+              <strong>Extracto bancario</strong>
+              <small>CSV con fecha, concepto, referencia y monto · Arrastre el archivo aquí</small>
+              <input id="bank-file" type="file" accept=".csv,text/csv" />
+              <span class="file-name" id="bank-file-name">Seleccionar archivo CSV</span>
+            </label>
+            <label class="upload-card">
+              <span class="upload-icon" aria-hidden="true">↧</span>
+              <strong>Registros contables</strong>
+              <small>CSV con fecha, concepto, referencia y monto · Arrastre el archivo aquí</small>
+              <input id="ledger-file" type="file" accept=".csv,text/csv" />
+              <span class="file-name" id="ledger-file-name">Seleccionar archivo CSV</span>
+            </label>
+          </div>
+          <p class="import-message" id="import-message" role="status"></p>
+          <button class="primary-button" id="run-import" type="button">Conciliar archivos</button>
+        </section>
+
+        <section class="metrics-grid" aria-label="Resumen de conciliación">
+          <article class="metric-card">
+            <span class="metric-icon bank-icon" aria-hidden="true">$</span>
+            <div>
+              <small>Movimientos bancarios</small>
+              <strong id="bank-total-count">0</strong>
+              <span id="bank-total-amount">$ 0</span>
+            </div>
+          </article>
+          <article class="metric-card">
+            <span class="metric-icon ledger-icon" aria-hidden="true">▤</span>
+            <div>
+              <small>Registros contables</small>
+              <strong id="ledger-total-count">0</strong>
+              <span id="ledger-total-amount">$ 0</span>
+            </div>
+          </article>
+          <article class="metric-card matched-card">
+            <span class="metric-icon matched-icon" aria-hidden="true">✓</span>
+            <div>
+              <small>Coincidencias</small>
+              <strong id="matched-count">0</strong>
+              <span id="matched-percentage">0% conciliado</span>
+            </div>
+          </article>
+          <article class="metric-card discrepancy-card">
+            <span class="metric-icon discrepancy-icon" aria-hidden="true">!</span>
+            <div>
+              <small>Discrepancias</small>
+              <strong id="discrepancy-count">0</strong>
+              <span id="discrepancy-amount">$ 0</span>
+            </div>
+          </article>
+        </section>
+
+        <section class="results-card" aria-labelledby="results-title">
+          <div class="results-heading">
+            <div>
+              <p class="eyebrow">Resultado</p>
+              <h2 id="results-title">Movimientos conciliados</h2>
+            </div>
+            <div class="search-wrap">
+              <span aria-hidden="true">⌕</span>
+              <input id="movement-search" type="search" placeholder="Buscar movimiento o referencia" />
+            </div>
+          </div>
+
+          <div class="filters" role="tablist" aria-label="Filtrar movimientos">
+            <button class="filter-button active" type="button" data-filter="all" role="tab" aria-selected="true">
+              Todos <span id="all-filter-count">0</span>
+            </button>
+            <button class="filter-button" type="button" data-filter="matched" role="tab" aria-selected="false">
+              Coincidencias <span id="matched-filter-count">0</span>
+            </button>
+            <button class="filter-button" type="button" data-filter="pending" role="tab" aria-selected="false">
+              Pendientes <span id="pending-filter-count">0</span>
+            </button>
+            <button class="filter-button" type="button" data-filter="discrepancy" role="tab" aria-selected="false">
+              Discrepancias <span id="discrepancy-filter-count">0</span>
+            </button>
+          </div>
+
+          <div class="table-scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th>Estado</th>
+                  <th>Fecha</th>
+                  <th>Movimiento bancario</th>
+                  <th>Registro contable</th>
+                  <th class="number">Monto banco</th>
+                  <th class="number">Monto contable</th>
+                  <th class="number">Diferencia</th>
+                  <th>Acción</th>
+                </tr>
+              </thead>
+              <tbody id="results-body"></tbody>
+            </table>
+          </div>
+          <div class="empty-state" id="empty-state" hidden>
+            <span aria-hidden="true">⌕</span>
+            <strong>No hay movimientos para mostrar</strong>
+            <p>Importa los extractos o cambia los filtros disponibles.</p>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <dialog id="detail-dialog" class="detail-dialog">
+      <form method="dialog">
+        <div class="panel-heading">
+          <div>
+            <p class="eyebrow">Detalle</p>
+            <h2 id="detail-title">Movimiento conciliado</h2>
+          </div>
+          <button class="icon-button" aria-label="Cerrar detalle">×</button>
+        </div>
+        <div id="detail-content"></div>
+      </form>
+    </dialog>
+
+    <script src="./js/reconciliation.js"></script>
+  </body>
+</html>
