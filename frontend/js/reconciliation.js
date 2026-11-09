@@ -18,6 +18,7 @@ const elements = {
   periodYear: document.querySelector("#period-year"),
   periodDatePicker: document.querySelector("#period-date-picker"),
   periodCalendarButton: document.querySelector("#period-calendar-button"),
+  runImport: document.querySelector("#run-import"),
 };
 
 let bankMovements = [];
@@ -26,6 +27,7 @@ let reconciliationResults = [];
 let activeFilter = "all";
 let importedBankFile = null;
 let importedLedgerFile = null;
+let importInProgress = false;
 
 function toMoney(value) {
   return Number.isFinite(value)
@@ -445,28 +447,45 @@ setupCsvDropZone(document.querySelectorAll(".upload-card")[1], elements.ledgerFi
 
 document.querySelector("#run-import").addEventListener("click", async () => {
   elements.importMessage.textContent = "";
+  if (importInProgress) return;
   if (!importedBankFile && !importedLedgerFile) {
     elements.importMessage.textContent = "Selecciona al menos un archivo CSV para continuar.";
     return;
   }
 
+  const operationButtonLabel = elements.runImport.textContent;
+  importInProgress = true;
+  elements.runImport.disabled = true;
+  elements.runImport.textContent = "Conciliando...";
+
   try {
+    let nextBankMovements = bankMovements;
+    let nextLedgerMovements = ledgerMovements;
+    let bankCsv = "";
+    let ledgerCsv = "";
+
     if (importedBankFile) {
-      const bankCsv = await readCsv(importedBankFile);
-      bankMovements = csvToMovements(bankCsv, "BANCO");
-      syncControlsWithCsv(bankCsv, bankMovements);
+      bankCsv = await readCsv(importedBankFile);
+      nextBankMovements = csvToMovements(bankCsv, "BANCO");
     }
     if (importedLedgerFile) {
-      const ledgerCsv = await readCsv(importedLedgerFile);
-      const ledgerMovementsImported = csvToMovements(ledgerCsv, "CONTABLE");
-      ledgerMovements = ledgerMovementsImported;
-      if (!importedBankFile) syncControlsWithCsv(ledgerCsv, ledgerMovementsImported);
+      ledgerCsv = await readCsv(importedLedgerFile);
+      nextLedgerMovements = csvToMovements(ledgerCsv, "CONTABLE");
     }
+
+    bankMovements = nextBankMovements;
+    ledgerMovements = nextLedgerMovements;
+    if (bankCsv) syncControlsWithCsv(bankCsv, bankMovements);
+    else if (ledgerCsv) syncControlsWithCsv(ledgerCsv, ledgerMovements);
     reconcile();
     elements.importPanel.hidden = true;
     elements.importMessage.textContent = "";
   } catch (error) {
     elements.importMessage.textContent = error instanceof Error ? error.message : "No fue posible importar el archivo.";
+  } finally {
+    importInProgress = false;
+    elements.runImport.disabled = false;
+    elements.runImport.textContent = operationButtonLabel;
   }
 });
 
