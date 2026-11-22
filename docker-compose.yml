@@ -1,0 +1,32 @@
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: conciliador_db
+    environment:
+      POSTGRES_DB: conciliador_db
+      POSTGRES_USER: conciliador_user
+      POSTGRES_PASSWORD: conciliador_pass
+    ports:
+      - "5433:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+  backend:
+    build: ./backend
+    container_name: conciliador_backend
+    command: python src/manage.py runserver 0.0.0.0:8000
+    volumes:
+      - ./backend:/app
+    ports:
+      - "8000:8000"
+    environment:
+      DB_NAME: conciliador_db
+      DB_USER: conciliador_user
+      DB_PASSWORD: conciliador_pass
+      DB_HOST: db
+      DB_PORT: 5432
+    depends_on:
+      - db
+
+volumes:
+  postgres_data:

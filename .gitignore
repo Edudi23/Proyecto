@@ -59,3 +59,8 @@ Thumbs.db
 uploads/
 tmp/
 temp/
+
+__pycache__/
+*.py[cod]
+*.sqlite3
+.env
