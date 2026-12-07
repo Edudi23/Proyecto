@@ -1,0 +1,4 @@
+fecha,monto,referencia,concepto,tipo_movimiento
+2026-03-02,-150000,REF-001,Pago proveedor Alfa,egreso
+2026-03-05,-20000,REF-002,Comision bancaria,egreso
+2026-03-09,-75000,REF-004,Compra insumos,egreso

@@ -482,6 +482,7 @@ th:first-child, td:first-child { padding-left: 20px; }
 }
 .difference { font-weight: 800; }
 .difference.positive { color: var(--red); }
+.difference.negative { color: var(--red); }
 .difference.zero { color: var(--green-dark); }
 
 .empty-state {

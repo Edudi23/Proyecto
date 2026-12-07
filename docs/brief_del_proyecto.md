@@ -1,5 +1,7 @@
 # Brief del Proyecto — Conciliador Web Financiero
 
+> **Alcance frente a implementación:** este brief conserva la visión y los objetivos deseados del producto; no significa que todas esas funciones ya existan. El frontend actual solo procesa CSV localmente y el backend todavía es un esqueleto. El estado implementado se describe en [README.md](../README.md) y en las [reglas actuales](./reglas_de_conciliaci_n_bancaria.md).
+
 ## 1. Problema
 Las microempresas suelen cruzar manualmente sus extractos bancarios contra sus registros contables o de ventas en hojas de cálculo. Este proceso consume tiempo operativo y es propenso a errores humanos al detectar diferencias de montos, fechas o referencias.
 
@@ -43,7 +45,9 @@ Dueños, administradores o encargados financieros de microempresas (con nivel t�
 - **Variabilidad de formatos:** Diferentes bancos exportan columnas y formatos de fecha/moneda distintos, por lo que es indispensable definir una estructura mínima de columnas aceptadas.
 
 ## 8. Supuestos y Pendientes
+
 - **Supuesto:** Las tareas se dimensionarán en bloques de 0.5 a 2 días efectivos para adaptarse al ritmo nocturno del equipo.
-- **Pendiente 1:** Auditar el código actual de la carpeta `frontend/` para definir cómo se integrará con Django.
-- **Pendiente 2:** Confirmar las columnas mínimas obligatorias de los archivos `.xlsx` y `.csv`.
-- **Pendiente 3:** Cerrar el diseño exacto de las tablas en PostgreSQL antes de crear las migraciones.
+- **Pendiente 1:** Definir si se requiere procesar XLSX además del CSV actualmente soportado.
+- **Pendiente 2:** Definir política de moneda, rango de fechas, saldos y variantes bancarias antes de afirmar compatibilidad con más extractos.
+- **Pendiente 3:** Cerrar y revisar el modelo de datos, permisos por usuario y retención antes de crear migraciones o persistir información financiera.
+- **Pendiente 4:** Completar autenticación, API, revisión manual, documentación legal y despliegue seguro antes de usar datos reales.

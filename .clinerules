@@ -1,90 +1,37 @@
-# Reglas de Arquitectura y Desarrollo - Conciliador Bancario Inteligente
+# Guía de desarrollo — Conciliador bancario
 
-## 1. Visión y Propósito del Proyecto
-Sistema web para microempresas que automatiza y simplifica la conciliación entre extractos bancarios (estados de cuenta en formatos CSV, Excel, PDF, OFX) y los registros contables/ventas internos (facturación, libro diario, sistemas POS o ERPs simples).
+## 1. Estado real y arquitectura
 
-El objetivo primordial es reducir el tiempo de cuadratura contable, minimizar errores humanos y ofrecer sugerencias inteligentes de emparejamiento con trazabilidad y alta seguridad.
+- El frontend actual es HTML, CSS y JavaScript en módulos ES. `frontend/vite.config.js` declara las páginas que forman el build; no se usan React ni TypeScript.
+- La lógica de parseo y conciliación sin DOM vive en `frontend/js/reconciliation-core.js`. La interfaz y sus eventos están en `frontend/js/reconciliation.js`.
+- El backend es un esqueleto Django/PostgreSQL. Solo está habilitada la ruta administrativa; no hay API de conciliación, autenticación de producto ni modelos financieros.
+- No conectar el frontend al backend ni guardar información financiera hasta diseñar autenticación, permisos por usuario, retención y protección de datos.
 
----
+## 2. Formato y reglas actuales
 
-## 2. Principios de Arquitectura
-Se adopta una **Arquitectura Limpia (Clean Architecture / Puertos y Adaptadores)** y principios de **Diseño Guiado por el Dominio (DDD)** para aislar la lógica de negocio contable de las tecnologías externas:
+- El frontend acepta únicamente `.csv`, hasta 5 MB por archivo. XLSX, XML y PDF no están implementados.
+- Fecha y monto son obligatorios; concepto y referencia se recomiendan. Los encabezados, fechas, montos y campos direccionales admitidos están definidos en `docs/reglas_de_conciliaci_n_bancaria.md`.
+- El motor hace cruces 1:1 con una puntuación explicable. La confianza es heurística, no probabilidad; no prometer precisión perfecta ni aprobar ajustes contables automáticamente.
+- Las diferencias y movimientos sin contraparte requieren verificación contra las fuentes originales. La interfaz actual no registra notas ni decisiones manuales.
+- Los importes se manejan internamente como centavos enteros. Si el producto añade monedas distintas, se debe conservar y validar la divisa en cada movimiento.
 
-1. **Independencia de Frameworks y UI:** La lógica central de conciliación no depende de bibliotecas web, frameworks de interfaz o librerías de persistencia específicas.
-2. **Separación de Responsabilidades:**
-   - **Capa de Dominio (Domain):** Entidades (`Transaction`, `BankStatement`, `LedgerEntry`, `ReconciliationBatch`, `MatchResult`), Objetos de Valor (`Money`, `Currency`, `DateRange`, `ConfidenceScore`), eventos de dominio y reglas de negocio puras.
-   - **Capa de Aplicación (Application):** Casos de uso (`UploadBankStatement`, `ParseInternalRecords`, `ExecuteReconciliation`, `ApproveManualMatch`, `GenerateReconciliationReport`).
-   - **Capa de Infraestructura (Infrastructure):** Adaptadores de persistencia (ORM/Base de Datos), parsers de archivos (CSV, XLSX, PDF), clientes de IA/LLM y servicios de almacenamiento de archivos.
-   - **Capa de Presentación / API:** Controladores REST/GraphQL, validadores de entrada (schemas/DTOs), serialización y middlewares.
-3. **Manejo Riguroso del Dinero:**
-   - **CERO tipos de coma flotante (`float`/`double`) para montos monetarios.** Siempre usar enteros (centavos) o tipos decimales de precisión fija (`Decimal`/`BigInt`).
-   - Cada importe monetario debe encapsularse en un Value Object `Money` que incluya monto y divisa (`ISO 4217`).
+## 3. Seguridad y privacidad
 
----
+- Nunca incluir claves, contraseñas, archivos financieros reales ni datos personales en el repositorio, fixtures, logs o telemetría.
+- Leer `DJANGO_SECRET_KEY` y `DB_PASSWORD` desde el entorno; mantener `.env` fuera de Git y compartir solo `.env.example`.
+- En Compose, PostgreSQL no publica un puerto al host y el backend local se limita a `127.0.0.1`. `DEBUG` permanece desactivado por defecto.
+- El `runserver` de Compose es solo para desarrollo. Antes de desplegar se requiere un servidor WSGI/ASGI de producción, HTTPS y configuración segura completa.
+- Tratar CSV como entrada no confiable: validar tamaño, estructura y valores; escapar texto de usuario antes de insertarlo en HTML. No añadir persistencia o exportación sin considerar riesgos de exposición y fórmulas CSV.
+- Las páginas de términos y privacidad son provisionales; no recopilar datos reales hasta aprobarlas.
 
-## 3. Motor de Conciliación Inteligente (Matching Engine)
-El proceso de conciliación debe seguir un flujo determinista y explicable de 4 niveles:
+## 4. Cambios y calidad
 
-1. **Nivel 1 - Coincidencia Exacta (Reglas Deterministas - 100% Confianza):**
-   - Mismo monto exacto + Misma fecha (o tolerancia configurable de +/- N días) + Identificador o número de referencia/autorización idéntico.
-2. **Nivel 2 - Coincidencia Heurística / Difusa (Alta Confianza ~80-95%):**
-   - Coincidencia de monto + Ventana de fecha cercana + Similitud de texto en descripción/concepto (Levenshtein, Jaro-Winkler o normalización de nombres comerciales).
-3. **Nivel 3 - Sugerencia Asistida por IA / ML (Confianza Media/Baja - Requiere Confirmación):**
-   - Agrupación 1 a N (un depósito bancario correspondiente a múltiples facturas) o N a 1 (pagos parciales).
-   - Inferencia contextual de gastos recurrentes (comisiones bancarias, impuestos, nóminas, servicios).
-   - Toda sugerencia debe incluir un porcentaje de confianza (`confidenceScore`) y una explicación textual del motivo de la sugerencia.
-4. **Nivel 4 - Resolución Manual (Human-in-the-loop):**
-   - La interfaz debe permitir al usuario aprobar, rechazar o ajustar manualmente emparejamientos y registrar notas de discrepancia.
+- Mantener cambios acotados, reutilizar funciones existentes y preservar la interfaz en español.
+- Mantener el matching y el parseo en funciones puras para poder probarlos sin navegador.
+- Ejecutar desde `frontend/`: `npm test`, `npm run check` y `npm run build`.
+- Agregar pruebas para comportamientos nuevos o corregidos, con montos, fechas inválidas, filas mal formadas y casos de matching que puedan dar falsos positivos.
+- No usar `float` para almacenar valores monetarios; en frontend usar centavos enteros y en modelos futuros `Decimal`.
 
----
+## 5. Funciones futuras, no implementadas
 
-## 4. Seguridad, Integridad y Auditoría
-1. **Pista de Auditoría Inmutable (Audit Trail):**
-   - Toda acción que altere el estado de una conciliación (creación, emparejamiento automático, aprobación manual, desvinculación) debe registrar: `usuario_id`, `timestamp_utc`, `accion`, `estado_anterior` y `estado_nuevo`.
-2. **Privacidad de Datos Financieros:**
-   - Enmascarar números de cuentas bancarias y datos personales sensibles (PII) en logs y telemetría.
-   - Los archivos subidos deben almacenarse de forma cifrada en reposo y procesarse en entornos seguros.
-3. **Idempotencia:**
-   - Prevenir la duplicidad de transacciones al subir estados de cuenta repetidos mediante hashes de transacción (`hash(fecha, monto, referencia, saldo_resultante)`).
-
----
-
-## 5. Estándares de Código y Calidad
-1. **Tipado Estricto:** Uso obligatorio de TypeScript (modo `strict: true`) en Frontend/Node.js o Python con `mypy`/type hints estrictos.
-2. **Manejo Explícito de Errores:**
-   - No usar excepciones genéricas.
-   - Devolver tipos Result/Either o excepciones de dominio semánticas (`DuplicateTransactionError`, `UnbalancedReconciliationError`, `InvalidFileFormatError`).
-3. **Estrategia de Pruebas:**
-   - **Pruebas Unitarias:** 100% de cobertura en la capa de Dominio (lógica de cálculo, redondeo, reglas de matching).
-   - **Pruebas de Integración:** Verificación de parsers con archivos bancarios reales anonimizados y repositorios de datos.
-   - **Pruebas End-to-End:** Flujo completo desde subida de archivos hasta generación del reporte de conciliación.
-4. **Internacionalización y Localización:**
-   - Formatos de fecha compatibles con estándares locales (ej. `DD/MM/YYYY`) y formatos numéricos con comas/puntos configurables según el país.
-
----
-
-## 6. Convenciones de Estructura de Proyecto
-```
-proyecto-conciliador-web/
-├── backend/
-│   ├── src/
-│   │   ├── domain/           # Entidades, Value Objects, interfaces/puertos
-│   │   ├── application/      # Casos de uso, DTOs, servicios de aplicación
-│   │   ├── infrastructure/   # Implementaciones de DB, parsers, IA, storage
-│   │   └── api/              # Rutas, controladores, middlewares, schemas
-│   └── tests/
-│       ├── unit/
-│       ├── integration/
-│       └── fixtures/         # Archivos bancarios de prueba simulados
-├── frontend/
-│   ├── src/
-│   │   ├── components/       # Componentes visuales organizados por dominio/UI
-│   │   ├── pages/ (o app/)   # Rutas y vistas
-│   │   ├── hooks/            # Custom hooks y lógica de estado
-│   │   ├── services/         # Clientes API
-│   │   ├── types/            # Interfaces y tipos de UI/negocio
-│   │   └── utils/            # Formateadores (moneda, fecha, cálculos)
-│   └── public/
-├── docs/                     # Diagramas de arquitectura, especificaciones y manuales
-└── .clinerules               # Reglas y directrices del proyecto
-```
+Autenticación real, API y persistencia; soporte XLSX/XML/PDF; agrupación 1:N o N:1; matching manual con trazabilidad; notas/acciones de revisión; exportación y despliegue. Su implementación requiere definir primero permisos, divisa, formato de entrada, retención y controles de seguridad.

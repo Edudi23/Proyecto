@@ -19,11 +19,11 @@ Registro breve de las decisiones clave tomadas durante la construcción del proy
 ## DEC-03: Motor determinístico en el MVP (IA diferida a Post-MVP)
 - **Fecha:** Noviembre 2026
 - **Contexto:** El presupuesto de desarrollo es $0 y el objetivo principal es tener un producto funcional con las 6 pantallas diseñadas en Figma.
-- **Decisión:** Implementar en el MVP únicamente los niveles determinísticos (**Nivel 1 Exacto**, **Nivel 2 Heurístico** y **Nivel 4 Revisión Manual**), dejando el **Nivel 3 (IA)** fuera del alcance inicial.
+- **Decisión:** Implementar primero reglas determinísticas y revisión humana; dejar el **Nivel 3 (IA)** fuera del alcance inicial. El frontend actual solo implementa conciliación heurística 1:1, filtros y detalle; la aprobación/revisión manual aún no está disponible.
 - **Consecuencia:** Cero costos en APIs externas de IA y mayor facilidad para probar y validar la exactitud matemática del conciliador.
 
-## DEC-04: Integración de la carpeta `frontend/` con Django *(Pendiente)*
-- **Fecha:** Pendiente
-- **Contexto:** Uno de los integrantes ya inició una carpeta `frontend/` en el repositorio.
-- **Decisión:** `[Pendiente]` Revisar los archivos actuales en `frontend/` y decidir si Django servirá directamente esas plantillas HTML/CSS/JS (Django Templates + Staticfiles) o si consumirán vistas JSON de Django mediante `fetch()`.
-- **Consecuencia:** Por definir tras la revisión inicial del repositorio.
+## DEC-04: Mantener separado el frontend del backend por ahora
+- **Fecha:** Noviembre 2026
+- **Contexto:** El frontend actual es HTML/CSS/JavaScript estático y el backend Django todavía no ofrece API de conciliación, autenticación propia ni modelos financieros.
+- **Decisión:** Mantenerlos separados por ahora. No conectar ni persistir información financiera hasta definir autenticación, aislamiento por usuario, permisos, retención y despliegue seguro.
+- **Consecuencia:** La interfaz se compila y prueba de forma independiente con Vite y Node. El backend sigue siendo solo un esqueleto de desarrollo.

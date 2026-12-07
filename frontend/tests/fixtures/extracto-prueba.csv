@@ -1,0 +1,4 @@
+fecha,monto,referencia,concepto,tipo_movimiento,banco,tipo_cuenta
+2026-03-02,150000,REF-001,Pago proveedor Alfa,debito,Bancolombia,Cuenta de ahorros
+2026-03-05,25000,REF-002,Comision bancaria,debito,Bancolombia,Cuenta de ahorros
+2026-03-08,500000,REF-003,Abono cliente Beta,credito,Bancolombia,Cuenta de ahorros

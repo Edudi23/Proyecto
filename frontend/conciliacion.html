@@ -96,14 +96,14 @@
             <label class="upload-card">
               <span class="upload-icon" aria-hidden="true">↧</span>
               <strong>Extracto bancario</strong>
-              <small>CSV con fecha, concepto, referencia y monto · Arrastre el archivo aquí</small>
+              <small>CSV: fecha y monto obligatorios; concepto y referencia recomendados · Máximo 5 MB</small>
               <input id="bank-file" type="file" accept=".csv,text/csv" />
               <span class="file-name" id="bank-file-name">Seleccionar archivo CSV</span>
             </label>
             <label class="upload-card">
               <span class="upload-icon" aria-hidden="true">↧</span>
               <strong>Registros contables</strong>
-              <small>CSV con fecha, concepto, referencia y monto · Arrastre el archivo aquí</small>
+              <small>CSV: fecha y monto obligatorios; concepto y referencia recomendados · Máximo 5 MB</small>
               <input id="ledger-file" type="file" accept=".csv,text/csv" />
               <span class="file-name" id="ledger-file-name">Seleccionar archivo CSV</span>
             </label>
@@ -213,6 +213,6 @@
       </form>
     </dialog>
 
-    <script src="./js/reconciliation.js"></script>
+    <script type="module" src="./js/reconciliation.js"></script>
   </body>
 </html>

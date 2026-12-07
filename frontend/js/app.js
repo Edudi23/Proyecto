@@ -13,6 +13,7 @@ const companyError = document.querySelector("#company-error");
 const taxIdError = document.querySelector("#tax-id-error");
 const consentError = document.querySelector("#consent-error");
 const submitError = document.querySelector("#submit-error");
+const registrationNotice = document.querySelector("#registration-notice");
 
 const touched = {
   email: false,
@@ -243,4 +244,6 @@ form.addEventListener("submit", event => {
     else consent.focus();
     return;
   }
+
+  registrationNotice.textContent = "Registro no disponible: este formulario no envía ni guarda tus datos.";
 });

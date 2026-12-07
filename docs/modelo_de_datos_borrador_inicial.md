@@ -4,6 +4,8 @@ Este documento define las entidades mínimas necesarias para el MVP, priorizando
 
 > **Estado:** 🟡 Borrador pendiente de validación antes de crear migraciones en Django.
 
+Este modelo todavía no existe en el backend. La interfaz actual no envía ni persiste archivos o movimientos.
+
 ---
 
 ## 1. Entidades Propuestas
@@ -33,7 +35,7 @@ Metadatos de los archivos subidos por el usuario en cada sesión.
 - `id`: PK
 - `session`: FK -> `ReconciliationSession`
 - `source_type`: Origen (`BANK` para extracto bancario, `ACCOUNTING` para registro interno)
-- `original_filename`: Nombre del archivo subido (`.xlsx` o `.csv`)
+- `original_filename`: Nombre del archivo recibido; el frontend actual solo admite `.csv`
 - `row_count`: Cantidad de filas válidas procesadas
 - `uploaded_at`: Fecha y hora de carga
 
@@ -56,11 +58,13 @@ Cada fila normalizada extraída de los archivos para ejecutar el cruce y permiti
 
 1. **Aislamiento estricto:** Toda consulta en Django debe filtrar por `user=request.user`. Ningún endpoint o vista puede consultar una conciliación solo por su `id` sin verificar propiedad.
 2. **Tipos numéricos exactos:** Usar siempre `DecimalField` (nunca `FloatField`) para montos monetarios y evitar errores de redondeo.
-3. **Limpieza de archivos temporales:** `[Pendiente]` Definir si los archivos `.xlsx`/`.csv` originales se eliminan del disco inmediatamente después de extraer sus filas hacia la tabla `Transaction` (recomendado para reducir exposición de archivos sensibles).
+3. **Archivos originales:** `[Pendiente]` Definir si los archivos `.csv` originales se eliminan inmediatamente después de extraer sus filas hacia `Transaction`. No almacenar el contenido de los archivos si no es necesario para el producto.
+4. **Datos sensibles:** No escribir credenciales ni filas financieras en logs; limitar acceso por usuario; definir cifrado, retención y eliminación antes de habilitar persistencia.
 
 ---
 
 ## 3. Puntos Pendientes por Definir
 
 - [ ] Confirmar si se requiere guardar el número de cuenta bancaria o solo un alias puesto por el usuario (se recomienda alias para no almacenar números de cuenta reales).
-- [ ] Validar si un movimiento puede tener débitos y créditos en columnas separadas o una sola columna `monto` con signo positivo/negativo.
+- [x] El frontend admite monto firmado o monto más un campo de tipo/dirección para inferir débito/crédito. El modelo final debe conservar dirección y moneda de forma inequívoca.
+- [ ] Validar moneda, rango de conciliación y metadatos de saldo/cuenta que deban almacenarse.
