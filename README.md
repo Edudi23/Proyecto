@@ -2,7 +2,9 @@
 
 Aplicación para comparar movimientos de extractos bancarios con registros contables y facilitar la revisión de diferencias.
 
-## Estado actual
+> **Estado actual:** el `frontend/` procesa archivos **CSV localmente en memoria en el navegador** (sin API ni persistencia). El `backend/` es un esqueleto inicial de Django/PostgreSQL mantenido separado por ahora ([DEC-04](./docs/decisiones.md)).
+
+## Estado actual implementado (`frontend/`)
 
 - El frontend es una aplicación estática de HTML, CSS y JavaScript. Procesa los archivos localmente en el navegador; todavía no persiste movimientos ni se conecta con el backend.
 - La pantalla de registro es demostrativa: valida campos, pero no crea cuentas. El registro con Google/Microsoft no está conectado.
@@ -10,12 +12,13 @@ Aplicación para comparar movimientos de extractos bancarios con registros conta
 - La interfaz acepta archivos `.csv` de hasta 5 MB por fuente. No admite `.xlsx`, `.xml` ni `.pdf`.
 - El backend Django/PostgreSQL es una base inicial: aún no tiene API de conciliación, modelos de negocio ni autenticación funcional.
 - Los términos y la política de privacidad son páginas provisionales y deben completarse antes de recopilar datos reales.
+**Pendiente (no implementado aún):** soporte `.xlsx`/`.xml`/`.pdf`, API de conciliación, autenticación, persistencia en PostgreSQL, notas/aprobación manual y exportación.
 
 ## Formato CSV
 
 Cada archivo debe tener encabezados, una fila de movimientos como mínimo y columnas de fecha y monto. `concepto` y `referencia` son opcionales, pero mejoran la identificación. También se admite una columna de tipo de movimiento para interpretar débitos y créditos sin signo. Se aceptan separadores coma o punto y coma.
 
-Consulta las [reglas de lectura y conciliación](./docs/reglas_de_conciliaci_n_bancaria.md) para los encabezados, formatos y límites exactos.
+Consulta [Reglas de lectura de archivos y conciliación](./docs/reglas-conciliacion.md) antes de preparar o probar archivos.
 
 ## Frontend
 
