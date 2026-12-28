@@ -18,6 +18,22 @@ body {
   color: var(--text-light);
 }
 
+.navbar a,
+.navbar button
+  {
+    transition: background-color 0.2s ease, color 0.3s ease, transform 0.1s ease;
+  }
+
+.navbar a:hover,
+.navbar button:not(.btn-primary):hover {
+  color: #16ac55;
+}
+
+.navbar a:active,
+.navbar button:active {
+  transform: scale(0.96);
+}
+
 .navbar a span {
   font-weight: 700;
   font-size: 20px;
@@ -34,11 +50,32 @@ body {
   display: flex;
   list-style: none;
   gap: 20px;
+  align-items: center;
 }
 
 .navbar a {
   text-decoration: none;
   color: var(--text-light);
+}
+
+
+button,
+.btn-primary,
+.btn-secondary {
+  transition: background-color 0.2s ease, color 0.3s ease, transform 0.1s ease, filter 0.2s ease;
+  cursor: pointer;
+}
+
+button:hover,
+.btn-primary:hover,
+.btn-secondary:hover {
+  filter: brightness(0.9);
+}
+
+button:active,
+.btn-primary:active,
+.btn-secondary:active {
+  transform: scale(0.96);
 }
 
 .btn-primary {
@@ -132,19 +169,87 @@ body {
 }
 
 .integrations img {
-  height: 28px;
+  height: 40px;
   width: auto;
+  display: block;
+  object-fit: contain;
 }
+
+.integrations img[alt="Logo de Bancolombia"]
+  {
+    height: 48px;
+  }
 
 .integrations ul {
   display: flex;
+  justify-content: space-between;
   list-style: none;
   gap: 32px;
+  width: 100%;
   align-items: center;
+  flex-wrap: wrap;
 }
 
+.dropdown
+  {
+    position: relative;
+  }
+
+.dropdown-toggle
+  {
+    background: none;
+    border: none;
+    color: white;
+    cursor: pointer;
+    font: inherit;
+    padding: 0;
+    line-height: 1;
+  }
+
+
+
+.dropdown-menu li a
+  {
+    display: block;
+    padding: 10px 16px;
+    color: #12383b;
+    text-decoration: none;
+    font-size: 14px;
+  }
+
+.navbar .dropdown-menu
+  {
+    display: none;
+    flex-direction: column;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    min-width: 220px;
+    background: white;
+    border: 1px solid #d4dfe0;
+    border-radius: 10px;
+    padding: 8px 0;
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.12);
+    list-style: none;
+    z-index: 100;
+    left: 50%;
+    transform: translateX(-50%);
+
+  }
+
+.navbar .dropdown-menu.open
+  {
+    display: flex;
+  }
+
+.dropdown-menu li a:hover
+  {
+    background-color: #f2f8f8;
+    color: #16ac55;
+  }
+
 .integrations {
-  padding: 20px 60px;
+  padding: 28px 60px;
 }
 
 @media (max-width: 1024px) {

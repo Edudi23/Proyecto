@@ -11,10 +11,31 @@
       <a href="#"><span>Concilia</span></a>
       <nav>
         <ul>
-          <li><a href="#">Producto</a></li>
-          <li><a href="#">Soluciones</a></li>
-          <li><a href="#">Precios</a></li>
-          <li><a href="#">Recursos</a></li>
+          <li class="dropdown">
+            <button type="button" class="dropdown-toggle" id="btn-producto">Producto ▾</button>
+            <ul class="dropdown-menu" id="menu-producto">
+              <li><a href="#">Conciliación automática</a></li>
+              <li><a href="#">Detección de discrepancias</a></li>
+              <li><a href="#">Reportes y auditorías</a></li>
+            </ul>
+          </li>  
+          <li class="dropdown">
+            <button type="button" class="dropdown-toggle" id="btn-soluciones">Soluciones ▾</button>
+            <ul class="dropdown-menu" id="menu-soluciones">
+              <li><a href="#">Para contadores</a></li>
+              <li><a href="#">Para empresas</a></li>
+              <li><a href="#">Para bancos</a></li>
+            </ul> 
+          </li>  
+            <li><a href="#">Precios</a></li>
+            <li class="dropdown">
+              <button type="button" class="dropdown-toggle" id="btn-recursos">Recursos ▾</button>
+              <ul class="dropdown-menu" id="menu-recursos">
+                <li><a href="#">Blog</a></li>
+                <li><a href="#">Documentación</a></li>
+                <li><a href="#">Soporte</a></li>
+              </ul>
+            </li>
         </ul>
       </nav>
       <button class="btn-primary">Iniciar Prueba</button>
@@ -45,12 +66,13 @@
         </div>
       </section>
       <section class="integrations">
-        <p>Integraciones</p>
         <ul>
-          <li><img src="" alt="Logo de Stripe" /></li>
-          <li><img src="" alt="Logo de Paypal" /></li>
-          <li><img src="" alt="Logo de Mercado Pago" /></li>
-          <li><img src="" alt="Logo de Amazon" /></li>
+          <li><p>Integraciones</p></li>
+          <li><img src="./assets/logoStripe.png" alt="Logo de Stripe" /></li>
+          <li><img src="./assets/logoPayPal.png" alt="Logo de Paypal" /></li>
+          <li><img src="./assets/logoBanco.png" alt="Logo de Bank" /></li>
+          <li><p>Banco Locales</p></li>
+          <li><img src="./assets/logoBancolombia.png" alt="Logo de Bancolombia" /></li>
         </ul>
       </section>
       <section class="cta-banner">
@@ -64,9 +86,10 @@
         </div>
         <div class="cta-actions">
           <button class="btn-primary">Iniciar Sesión</button>
-          <button class="btn-secondary">Crear Cuenta</button>
+          <button id="btn-crear-cuenta" class="btn-secondary">Crear Cuenta</button>
         </div>
       </section>
     </main>
+    <script src="./js/landing.js"></script>
   </body>
 </html>
